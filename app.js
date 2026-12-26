@@ -36,7 +36,7 @@ const same = (name, base) => !!base && key(name).includes(key(base.name));
 // A booking keeps its original rid; a different name hides the old restaurant's facts, and typing the name back restores them.
 const placeOf = (i, rid) => {
   const base = PLACES[rid || i.rid], c = (rid ? i.opt?.[rid] : i.custom) || {};
-  return base && (!c.name || same(c.name, base)) ? {...base, ...c} : {...c, name: c.name || "Plan"};
+  return base && (!c.name || same(c.name, base)) ? {...base, ...c} : {photos: c.name ? lunchAt(c.name)?.photos : undefined, ...c, name: c.name || "Plan"};
 };
 const opts = i => i.options ? i.options.map(r => placeOf(i, r)) : [placeOf(i)];
 const chosen = i => i.options ? (i.pick ? placeOf(i, i.pick) : null) : placeOf(i);
@@ -199,6 +199,11 @@ const LIFTS = SKI.lifts.map(l => ({kind: "lift", type: l[0], name: l[1], hours: 
 const AREAS = SKI.areas.map(r => ({kind: "run", d: r[0], ref: r[1], name: r[2], area: 1, p: poly(r[3]), s: r[3]}));
 const path = (a, close = "") => a.map(o => "M" + o.s + close).join("");
 const lunchAt = name => LUNCH.find(l => key(l.name) === key(name));
+const STAR = '<svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.500l2.600 5.500 6 .800-4.400 4.200 1.100 6L10 15.100 4.700 18l1.100-6L1.400 7.800l6-.800z"/></svg>';
+// Few reviews pull a score toward 4.2, as if everyone started with 100 average reviews.
+const weigh = l => (l.rate[0] * l.rate[1] + 420) / (l.rate[1] + 100);
+const TOP = LUNCH.filter(l => l.rate && !l.u && !l.warn).sort((a, b) => weigh(b) - weigh(a)).slice(0, 10);
+const rated = l => l.rate ? `<p class="rate">${STAR}<b>${l.rate[0].toFixed(1)}</b> on Tripadvisor, ${l.rate[1].toLocaleString("en-US")} reviews</p>` : "";
 const mapsAt = l => `https://www.google.com/maps/search/?api=1&query=${l.ll.join("%2C")}`;
 const runName = (d, ref, name) => [ref && "Piste " + ref, name].filter(Boolean).join(", ") || "Connecting piste";
 const skiView = () => {
@@ -207,20 +212,20 @@ const skiView = () => {
   const tog = (k, n, sw) => `<button class="chip" data-layer-t="${k}" aria-pressed="${!off.has(k)}">${sw}${n}</button>`;
   const line = (c, x = "") => `<svg viewBox="0 0 22 10" aria-hidden="true"><path d="M1 5h20" stroke="${c}" stroke-width="4"${x}/></svg>`;
   return `<div class="head"><h1>Ski map and lunch</h1><a class="btn ghost" href="https://www.matterhornparadise.ch/en/information/lifts-and-pistes" target="_blank" rel="noopener">Live lift status</a></div>
-<div class="chips" role="group" aria-label="Go to a ski area"><button class="chip" data-sec="" aria-pressed="${!sector}">Whole area</button>${Object.entries(SEC).map(([k, [n]]) => `<button class="chip" data-sec="${k}" aria-pressed="${sector === k}">${n}</button>`).join("")}</div>
+<div class="chips" role="group" aria-label="Go to a ski area"><button class="chip" data-sec="" aria-pressed="${!sector}">Whole area</button><button class="chip" data-sec="best" aria-pressed="${sector === "best"}">${STAR}Best lunch by reviews</button>${Object.entries(SEC).map(([k, [n]]) => `<button class="chip" data-sec="${k}" aria-pressed="${sector === k}">${n}</button>`).join("")}</div>
 <div class="mapw ski"><svg id="map" data-m="ski" role="group" aria-label="Ski map of Zermatt, Breuil-Cervinia and Valtournenche"><rect x="-3000" y="-3000" width="8000" height="8500" fill="#dfe6e8"/><image href="img/ski-wide.webp" x="-2068.0" y="-1003.0" width="6045.9" height="4448.0" preserveAspectRatio="none"/><image href="${SKI.src}" width="${SKI.w}" height="${SKI.h}" preserveAspectRatio="none"/><g id="net">${["f", "e", "i", "a"].map(layer).join("")}<g data-layer="l"><path d="${path(LIFTS)}" fill="none" stroke="#fff" stroke-width="4"/><path d="${path(LIFTS)}" fill="none" stroke="${LIFTC}" stroke-width="1.800"/></g><path id="hi" fill="none" stroke="#e0ae6c" stroke-width="7" stroke-opacity=".95"/></g><g id="lab" aria-hidden="true"></g><g id="spots"></g></svg><div class="zoom"><button data-z=".6" aria-label="Zoom in">+</button><button data-z="1.667" aria-label="Zoom out">−</button></div><div id="info" aria-live="polite"></div></div>
 <div class="chips" role="group" aria-label="Show on the map">${["e", "i", "a", "f"].map(d => tog(d, GR[d][0], line(GR[d][1], d === "f" ? ' stroke-dasharray="5 3"' : ""))).join("")}${tog("l", "Lifts", line(LIFTC))}${tog("r", "Lunch", '<svg viewBox="0 0 22 10" aria-hidden="true"><circle cx="11" cy="5" r="5" fill="#e0ae6c"/></svg>')}</div>
 <p class="credit">Tap a piste, lift or lunch spot for details. This map can't show what is open today, and it doesn't replace the signs on the mountain. Pistes and lifts © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, December 25, 2026. Relief from <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain Tiles</a>. <a href="https://www.matterhornparadise.ch/en/experience/skiing/piste-map" target="_blank" rel="noopener">Official piste map</a></p>
 <section class="note tips"><h2>Before you cross to Italy</h2><p>The last ascent from Zermatt for Cervinia is 14:50. To come back you need the lifts on the Italian side, so check the last connection on the <a href="https://www.matterhornparadise.ch/en/information/lifts-and-pistes" target="_blank" rel="noopener">live lift page</a> before you leave. Your ski pass must cover both sides. High lifts can close in wind or heavy snow.</p></section>
-${Object.entries(SEC).filter(([k]) => !sector || k === sector).map(([k, [n]]) => `<h2 class="lh">${n}</h2><div class="lunches">${LUNCH.filter(l => l.sec === k).sort((a, b) => !!a.u - !!b.u).map(lunchCard).join("")}</div>`).join("")}
-<p class="credit">Lunch details come from Zermatt and Aosta Valley tourism listings and the restaurants, checked December 25, 2026. Hours can change with weather and holidays. Heights are approximate. Gandegghütte and Restaurant Z'Mutt are left out because their listings show them closed this winter.</p>`;
+${sector === "best" ? `<h2 class="lh">Best lunch by reviews</h2><p class="why">The top 10 by Tripadvisor score, adjusted so places with only a few reviews don't jump ahead. Scores were read from search results on December 26, 2026 and can change. Places with unclear scores or unconfirmed opening aren't ranked.</p><div class="lunches">${TOP.map((l, n) => lunchCard(l, n + 1)).join("")}</div>` : Object.entries(SEC).filter(([k]) => !sector || k === sector).map(([k, [n]]) => `<h2 class="lh">${n}</h2><div class="lunches">${LUNCH.filter(l => l.sec === k).sort((a, b) => !!a.u - !!b.u).map(l => lunchCard(l)).join("")}</div>`).join("")}
+<p class="credit">Lunch details come from Zermatt and Aosta Valley tourism listings and the restaurants, checked December 25, 2026. Hours can change with weather and holidays. Heights are approximate. Gandegghütte, Restaurant Z'Mutt and Käsestube Furgg are left out because they are closed during your trip.</p>`;
 };
 const planned = l => items().filter(i => key(title(i)) === key(l.name));
-const lunchCard = l => {
+const lunchCard = (l, rank) => {
   const site = url(l.site), res = url(l.reserve), on = planned(l);
-  return `<article class="card lunch" id="l-${l.id}"><div class="pad"><h3>${esc(l.name)}</h3><p class="sub">${[`${l.alt} m`, l.cuisine].filter(Boolean).map(esc).join(" · ")}</p>
+  return `<article class="card lunch" id="l-${l.id}">${l.photos ? `<div class="gwrap"><div class="gal" tabindex="0" aria-label="Photos of ${esc(l.name)}">${l.photos.map(f => `<figure><img src="${esc(f.src)}" alt="${esc(f.alt)}" loading="lazy"><figcaption>${esc(f.credit)}</figcaption></figure>`).join("")}</div>${l.photos.length > 1 ? `<button class="nav p" data-g="-1" aria-label="Previous photo">‹</button><button class="nav n" data-g="1" aria-label="Next photo">›</button>` : ""}</div>` : ""}<div class="pad"><h3>${rank ? `<span class="rank">${rank}</span>` : ""}${esc(l.name)}</h3>${rated(l)}<p class="sub">${[`${l.alt} m`, l.cuisine].filter(Boolean).map(esc).join(" · ")}</p>
 ${l.u ? '<p class="warn">Opening and details not confirmed. Check before you go.</p>' : ""}${l.warn ? `<p class="warn">${esc(l.warn)}</p>` : ""}${on.length ? `<p class="on">In your plan: ${on.map(i => `<a href="#${slug(i.date)}">${dfmt(i.date, {weekday: "short", month: "short", day: "numeric"})}, ${t12(i.time)}</a>`).join("; ")}</p>` : ""}
-<dl>${l.hours ? `<dt>Hours</dt><dd>${esc(l.hours)}</dd>` : ""}${l.lift ? `<dt>Nearest lift</dt><dd>${esc(l.lift)}</dd>` : ""}${l.run ? `<dt>Close to</dt><dd>${esc(runName(...l.run))} (${GR[l.run[0]][0].toLowerCase()})</dd>` : ""}${l.phone ? `<dt>Phone</dt><dd><a href="tel:${esc(l.phone.replace(/[^+\d]/g, ""))}">${esc(l.phone)}</a></dd>` : ""}${l.dishes ? `<dt>Known for</dt><dd>${esc(l.dishes.join(", "))}</dd>` : ""}</dl>
+<dl>${l.hours ? `<dt>Hours</dt><dd>${esc(l.hours)}</dd>` : ""}${l.lift ? `<dt>Nearest lift</dt><dd>${esc(l.lift)}</dd>` : ""}${l.run ? `<dt>Close to</dt><dd>${esc(runName(...l.run))} (${GR[l.run[0]][0].toLowerCase()})</dd>` : ""}${l.phone ? `<dt>Phone</dt><dd><a href="tel:${esc(l.phone.replace(/[^+\d]/g, ""))}">${esc(l.phone)}</a></dd>` : ""}${l.dishes ? `<dt>Known for</dt><dd>${esc(l.dishes.join(", "))}</dd>` : ""}${l.good ? `<dt>Guests like</dt><dd>${esc(l.good)}</dd>` : ""}${l.watch ? `<dt>Less liked</dt><dd>${esc(l.watch)}</dd>` : ""}</dl>
 ${l.tip ? `<p>${esc(l.tip)}</p>` : ""}${l.book ? "<p>Reservation recommended.</p>" : ""}
 <div class="acts"><button class="btn" data-lunch="${l.id}">Plan this lunch</button><button class="btn line" data-show="${l.id}">Show on map</button>${res ? `<a class="btn wood" href="${esc(res)}" target="_blank" rel="noopener">Reserve</a>` : ""}${site ? `<a class="btn line" href="${esc(site)}" target="_blank" rel="noopener">Website</a>` : ""}<a class="btn line" href="${esc(mapsAt(l))}" target="_blank" rel="noopener">Google Maps</a></div></div></article>`;
 };
@@ -237,16 +242,18 @@ const skiPaint = (m, k, x, y, w, h) => {
   let spots = "";
   if (!off.has("r")) {
     const groups = [];
-    for (const l of [...LUNCH].sort((a, b) => (b === sel?.l) - (a === sel?.l))) {
+    const shown = sector === "best" ? [...new Set([...TOP, ...(sel?.l ? [sel.l] : [])])] : [...LUNCH];
+    for (const l of shown.sort((a, b) => (b === sel?.l) - (a === sel?.l))) {
       const s = S(...l.xy); if (!inV(s)) continue;
       const g = l === sel?.l ? null : groups.find(g => g.at[0].l !== sel?.l && Math.hypot(g.s[0] - s[0], g.s[1] - s[1]) < 36);
       if (g) g.at.push({l, s}); else groups.push({s, at: [{l, s}]});
     }
     for (const g of groups) {
       const n = g.at.length, cx = g.at.reduce((a, o) => a + o.l.xy[0], 0) / n, cy = g.at.reduce((a, o) => a + o.l.xy[1], 0) / n, [sx, sy] = S(cx, cy), l = g.at[0].l, on = l === sel?.l;
-      boxes.push(n > 1 ? [sx - 16, sy - 16, sx + 16, sy + 16] : [sx - 15, sy - 38, sx + 15, sy]);
-      spots += n > 1 ? `<g data-c="${g.at.map(o => o.l.id).join(" ")}" role="button" tabindex="0" aria-label="${n} lunch spots, zoom in" transform="translate(${cx} ${cy}) scale(${k})"><circle r="22" fill="transparent"/><circle r="15" fill="#e0ae6c" stroke="#14291f" stroke-width="2"/><text y="5" text-anchor="middle" font-size="15" font-weight="700" fill="#14291f">${n}</text></g>`
-        : `<g data-l="${l.id}" role="button" tabindex="0" aria-label="${esc(l.name)}" transform="translate(${cx} ${cy}) scale(${k * (on ? 1.200 : 1)})"><rect x="-22" y="-42" width="44" height="46" fill="transparent"/><path d="M0 0C-4-10-14-15-14-24a14 14 0 0 1 28 0C14-15 4-10 0 0z" fill="${on ? "#8a5630" : l.u ? "#e9dcc1" : "#e0ae6c"}" stroke="#14291f" stroke-width="1.800"/><path d="M-4.500-31v5a2.200 2.200 0 0 0 4.400 0v-5M-2.300-31v14M4.500-17v-14c-2.500 1-3 4.500-2.500 8h2.500" fill="none" stroke="${on ? "#fff" : "#14291f"}" stroke-width="1.500" stroke-linecap="round"/></g>`;
+      const ranks = sector === "best" && n > 1 ? g.at.map(o => TOP.indexOf(o.l) + 1).filter(Boolean).sort((a, b) => a - b).join(", ") : "", gw = ranks ? Math.max(15, ranks.length * 3.800 + 9) : 15;
+      boxes.push(n > 1 ? [sx - gw - 1, sy - 16, sx + gw + 1, sy + 16] : [sx - 15, sy - 38, sx + 15, sy]);
+      spots += n > 1 ? `<g data-c="${g.at.map(o => o.l.id).join(" ")}" role="button" tabindex="0" aria-label="${ranks ? `Lunch spots ranked ${ranks}` : `${n} lunch spots`}, zoom in" transform="translate(${cx} ${cy}) scale(${k})"><circle r="22" fill="transparent"/><rect x="${-gw}" y="-15" width="${gw * 2}" height="30" rx="15" fill="#e0ae6c" stroke="#14291f" stroke-width="2"/><text y="5" text-anchor="middle" font-size="15" font-weight="700" fill="#14291f">${ranks || n}</text></g>`
+        : `<g data-l="${l.id}" role="button" tabindex="0" aria-label="${esc(l.name)}" transform="translate(${cx} ${cy}) scale(${k * (on ? 1.200 : 1)})"><rect x="-22" y="-42" width="44" height="46" fill="transparent"/><path d="M0 0C-4-10-14-15-14-24a14 14 0 0 1 28 0C14-15 4-10 0 0z" fill="${on ? "#8a5630" : l.u ? "#e9dcc1" : "#e0ae6c"}" stroke="#14291f" stroke-width="1.800"/>${sector === "best" && TOP.includes(l) ? `<text y="-18.500" text-anchor="middle" font-size="15" font-weight="700" fill="${on ? "#fff" : "#14291f"}">${TOP.indexOf(l) + 1}</text>` : `<path d="M-4.500-31v5a2.200 2.200 0 0 0 4.400 0v-5M-2.300-31v14M4.500-17v-14c-2.500 1-3 4.500-2.500 8h2.500" fill="none" stroke="${on ? "#fff" : "#14291f"}" stroke-width="1.500" stroke-linecap="round"/>`}</g>`;
     }
   }
   $("#spots").innerHTML = spots; if (keepFocus) $(`#spots [data-l="${keepFocus}"]`)?.focus({preventScroll: true});
@@ -265,7 +272,7 @@ for (const r of RUNS) { let L = 0; const seg = r.p.slice(1).map((b, n) => { cons
 const info = () => {
   if (!sel) return "";
   const x = '<button class="x" data-unsel aria-label="Close">×</button>';
-  if (sel.kind === "lunch") { const l = sel.l; return `${x}<h3>${esc(l.name)}</h3><p>${[`${l.alt} m`, l.cuisine].filter(Boolean).map(esc).join(" · ")}</p>${l.u ? "<p>Opening not confirmed.</p>" : l.hours ? `<p>${esc(l.hours)}</p>` : ""}<div class="row"><button class="btn" data-lunch="${l.id}">Plan this lunch</button><button class="btn line" data-more="${l.id}">Details</button></div>`; }
+  if (sel.kind === "lunch") { const l = sel.l; return `${x}${l.photos ? `<img class="th" src="${esc(l.photos[0].src)}" alt="${esc(l.photos[0].alt)}">` : ""}<h3>${esc(l.name)}</h3>${rated(l)}<p>${[`${l.alt} m`, l.cuisine].filter(Boolean).map(esc).join(" · ")}</p>${l.u ? "<p>Opening not confirmed.</p>" : l.hours ? `<p>${esc(l.hours)}</p>` : ""}<div class="row"><button class="btn" data-lunch="${l.id}">Plan this lunch</button><button class="btn line" data-more="${l.id}">Details</button></div>`; }
   if (sel.kind === "lift") { const h = sel.hours; return `${x}<h3>${esc(sel.name || sel.type)}</h3><p>${esc(sel.type)}</p><p>${h === 0 ? "Not scheduled to run between November 28 and January 29." : h ? `Timetable: first ${h[0]}, last ascent ${h[1]}${h[2] ? `, last descent ${h[2]}` : ""}` : sel.type === "Cog railway" ? 'Times are at <a href="https://www.gornergratbahn.ch/" target="_blank" rel="noopener">gornergratbahn.ch</a>.' : "Hours not listed here. Check the live lift page."}</p>`; }
   return `${x}<h3>${esc(runName(sel.d, sel.ref, sel.name))}</h3><p><span class="dot" style="background:${GR[sel.d][1]}"></span>${GR[sel.d][0]}${sel.d === "f" ? ". Marked route that isn't groomed. Go only when it is open." : ""}</p>`;
 };
@@ -325,7 +332,8 @@ const editor = (id, date, vals, rid) => {
     if (keep && "menuUrl" in c) c.menu = {url: c.menuUrl, found: !!c.menuUrl};
     const pin = (rid ? i.opt?.[rid] : i?.custom)?.xy; if (pin && f.address === (p.address || "")) c.xy = pin;
     if (rid) o.opt = {...o.opt, [rid]: c}; else o.custom = c;
-    close(); save(o); location.hash = slug(o.date); toast("Saved");
+    close(); save(o); location.hash = slug(o.date);
+    const hut = lunchAt(f.name); toast(hut?.shut === new Date(o.date + "T12:00:00Z").getUTCDay() ? `Saved, but ${hut.name} is listed as closed on ${dfmt(o.date, {weekday: "long"})}s. Pick another day or call first.` : "Saved");
   };
   $("#look")?.addEventListener("click", async e => {
     const b = e.target, name = $("#f-name").value.trim(); if (!name) return toast("Type the restaurant name first");
@@ -405,7 +413,7 @@ document.addEventListener("click", e => {
   else if (s.show) { showLunch(LUNCH.find(x => x.id === s.show)); $("#map").scrollIntoView({block: "center"}); }
   else if (s.more) $("#l-" + s.more)?.scrollIntoView({block: "start"});
   else if ("unsel" in s) { sel = null; paint(); }
-  else if ("sec" in s) { sector = s.sec; sel = null; if (sector) { const [x, y, w, h] = SEC[sector][1]; cam.ski = {x, y, w, h}; } else cam.ski = null; const cx = b.parentElement.scrollLeft; draw(); $(".chips").scrollLeft = cx; $(`[data-sec="${sector}"]`).focus({preventScroll: true}); }
+  else if ("sec" in s) { sector = s.sec; sel = null; if (SEC[sector]) { const [x, y, w, h] = SEC[sector][1]; cam.ski = {x, y, w, h}; } else cam.ski = null; const cx = b.parentElement.scrollLeft; draw(); $(".chips").scrollLeft = cx; $(`[data-sec="${sector}"]`).focus({preventScroll: true}); }
   else if (s.layerT) { const k = s.layerT; off.has(k) ? off.delete(k) : off.add(k); b.setAttribute("aria-pressed", !off.has(k)); if (sel && off.has(sel.kind === "lunch" ? "r" : sel.kind === "lift" ? "l" : sel.d)) sel = null; paint(); }
   else if (s.edit) { const [id, rid] = s.edit.split("|"); editor(id, null, null, rid); }
   else if (s.place) { placing = s.place; $("#map").scrollIntoView({block: "center"}); toast("Tap the map where it is"); }

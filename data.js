@@ -397,5 +397,5 @@ const PLACES = {
 const BASE = [
   {id: "d26", date: "2026-12-26", time: "20:30", rid: "max"}, {id: "d27", date: "2026-12-27", time: "18:15", rid: "postli"},
   {id: "d28", date: "2026-12-28", time: "18:30", rid: "carbon"}, {id: "d30", date: "2026-12-30", time: "20:45", rid: "schafer"},
-  {id: "d31", date: "2026-12-31", time: "20:15", rid: "rex"}, {id: "j01", date: "2027-01-01", time: "20:00", options: ["gitan", "cervin"], pick: null}
+  {id: "d31", date: "2026-12-31", time: "20:15", rid: "rex"}, {id: "j01", date: "2027-01-01", time: "20:00", options: ["gitan", "cervin"], pick: "cervin"}
 ];

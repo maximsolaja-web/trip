@@ -1,6 +1,8 @@
 "use strict";
 // Mountain restaurants, checked December 25, 2026 on zermatt.swiss, lovevda.it and the restaurants' own sites. Positions: zermatt.swiss and OpenStreetMap.
-// lift/run = nearest on the map, straight line. u = position known, opening and details not confirmed. Left out because closed this winter: Gandegghütte, Restaurant Z'Mutt.
+// lift/run = nearest on the map, straight line. u = position known, opening and details not confirmed. Left out because closed over these dates: Gandegghütte, Restaurant Z'Mutt, Käsestube Furgg (opens January 23).
+// shut = weekday it is closed (0 = Sunday).
+// rate = [Tripadvisor score, review count] as shown in search results on December 26, 2026. good/watch = paraphrased from reviews.
 const LUNCH = [
  {
   "id": "vrony",
@@ -31,7 +33,29 @@ const LUNCH = [
    "e",
    "6",
    "Easy Run"
-  ]
+  ],
+  "photos": [
+   {
+    "src": "img/lunch-vrony-1.webp",
+    "alt": "The Chez Vrony terrace facing the Matterhorn",
+    "credit": "Photo: zermatt.swiss"
+   },
+   {
+    "src": "img/lunch-vrony-2.webp",
+    "alt": "A long wooden table at Chez Vrony",
+    "credit": "Photo: zermatt.swiss"
+   },
+   {
+    "src": "img/lunch-vrony-3.webp",
+    "alt": "Loungers on the Chez Vrony terrace",
+    "credit": "Photo: zermatt.swiss"
+   }
+  ],
+  "rate": [
+   4.7,
+   2439
+  ],
+  "good": "Setting, food and service"
  },
  {
   "id": "findlerhof",
@@ -56,12 +80,35 @@ const LUNCH = [
    "Liver"
   ],
   "book": 1,
-  "hours": "11:45 to 16:00",
+  "hours": "11:30 to 16:00",
   "run": [
    "e",
    "6",
    "Easy Run"
-  ]
+  ],
+  "photos": [
+   {
+    "src": "img/lunch-findlerhof-1.webp",
+    "alt": "The Findlerhof terrace in winter",
+    "credit": "Photo: zermatt.swiss"
+   },
+   {
+    "src": "img/lunch-findlerhof-2.webp",
+    "alt": "Findlerhof with the Matterhorn beyond",
+    "credit": "Photo: zermatt.swiss"
+   },
+   {
+    "src": "img/lunch-findlerhof-3.webp",
+    "alt": "A plated dish at Findlerhof",
+    "credit": "Photo: zermatt.swiss"
+   }
+  ],
+  "rate": [
+   4.8,
+   541
+  ],
+  "good": "Food, views, rustic charm",
+  "watch": "Cramped indoors; steep muddy access path"
  },
  {
   "id": "adler",
@@ -84,12 +131,31 @@ const LUNCH = [
    "Wood-fire roast spring chicken"
   ],
   "book": 1,
-  "hours": "09:30 to 16:00",
+  "hours": "09:30 to 16:00, closed Thursdays",
   "run": [
    "e",
    "6",
    "Easy Run"
-  ]
+  ],
+  "photos": [
+   {
+    "src": "img/lunch-adler-1.webp",
+    "alt": "The terrace at Adler Hitta with long tables facing the Matterhorn",
+    "credit": "Photo: zermatt.swiss"
+   },
+   {
+    "src": "img/lunch-adler-2.webp",
+    "alt": "Adler Hitta beside the snowy slope in Findeln",
+    "credit": "Photo: zermatt.swiss"
+   }
+  ],
+  "rate": [
+   4.3,
+   338
+  ],
+  "good": "Matterhorn views, food, apres-ski",
+  "watch": "Tight tables, crowding, mixed value",
+  "shut": 4
  },
  {
   "id": "paradise",
@@ -115,7 +181,15 @@ const LUNCH = [
    "i",
    "6a",
    "Easy Run via Paradies"
-  ]
+  ],
+  "photos": [
+   {
+    "src": "img/lunch-paradise-1.webp",
+    "alt": "@Paradise and its terrace in summer",
+    "credit": "Photo: zermatt.swiss"
+   }
+  ],
+  "good": "Terrace views, friendly service, homemade food"
  },
  {
   "id": "enzian",
@@ -144,7 +218,25 @@ const LUNCH = [
    "e",
    "6",
    "Easy Run"
-  ]
+  ],
+  "photos": [
+   {
+    "src": "img/lunch-enzian-1.webp",
+    "alt": "The snowy Enzian terrace with red chairs",
+    "credit": "Photo: zermatt.swiss"
+   },
+   {
+    "src": "img/lunch-enzian-2.webp",
+    "alt": "A table at Enzian facing the Matterhorn",
+    "credit": "Photo: zermatt.swiss"
+   }
+  ],
+  "rate": [
+   4.6,
+   317
+  ],
+  "good": "Cooking, friendly service, terrace view, fair prices",
+  "watch": "Small, so book ahead"
  },
  {
   "id": "fluhalp",
@@ -171,7 +263,25 @@ const LUNCH = [
    "i",
    "19",
    "Fluhalp"
-  ]
+  ],
+  "photos": [
+   {
+    "src": "img/lunch-fluhalp-1.webp",
+    "alt": "Fluhalp below the snowy peaks",
+    "credit": "Photo: zermatt.swiss"
+   },
+   {
+    "src": "img/lunch-fluhalp-2.webp",
+    "alt": "Fluhalp at dusk with the Matterhorn",
+    "credit": "Photo: zermatt.swiss"
+   }
+  ],
+  "rate": [
+   4.4,
+   309
+  ],
+  "good": "Matterhorn views, Swiss food, friendly staff",
+  "watch": "Not cheap"
  },
  {
   "id": "rothorn",
@@ -196,7 +306,29 @@ const LUNCH = [
    "i",
    "14",
    "Kumme"
-  ]
+  ],
+  "photos": [
+   {
+    "src": "img/lunch-rothorn-1.webp",
+    "alt": "The Rothorn terrace with sheepskins and the Matterhorn",
+    "credit": "Photo: zermatt.swiss"
+   },
+   {
+    "src": "img/lunch-rothorn-2.webp",
+    "alt": "The dining room at Rothorn",
+    "credit": "Photo: zermatt.swiss"
+   },
+   {
+    "src": "img/lunch-rothorn-3.webp",
+    "alt": "A window table at Rothorn",
+    "credit": "Photo: zermatt.swiss"
+   }
+  ],
+  "rate": [
+   4.2,
+   309
+  ],
+  "good": "Views, service, pizzas"
  },
  {
   "id": "sunnegga",
@@ -214,14 +346,32 @@ const LUNCH = [
   "phone": "+41 27 967 30 46",
   "site": "https://restaurant-zermatt.ch/#buffet-bar-sunnegga",
   "cuisine": "Regional, Swiss",
-  "hours": "09:00 to 17:00",
+  "hours": "08:30 to 16:15",
   "tip": "Next to the Sunnegga funicular, so non-skiers can join.",
   "lift": "Zermatt to Sunnegga funicular",
   "run": [
    "e",
    "7",
    "Standard"
-  ]
+  ],
+  "photos": [
+   {
+    "src": "img/lunch-sunnegga-1.webp",
+    "alt": "Buffet Bar Sunnegga beside the piste with the Matterhorn",
+    "credit": "Photo: zermatt.swiss"
+   },
+   {
+    "src": "img/lunch-sunnegga-2.webp",
+    "alt": "The dining room at Sunnegga",
+    "credit": "Photo: zermatt.swiss"
+   }
+  ],
+  "rate": [
+   3.5,
+   158
+  ],
+  "good": "Panoramic terrace, easy access",
+  "watch": "Standard mountain fare"
  },
  {
   "id": "ried",
@@ -250,7 +400,20 @@ const LUNCH = [
    "i",
    "2",
    "Ried"
-  ]
+  ],
+  "photos": [
+   {
+    "src": "img/lunch-ried-1.webp",
+    "alt": "The front of Chalet Ried in summer",
+    "credit": "Photo: zermatt.swiss"
+   }
+  ],
+  "rate": [
+   4.4,
+   97
+  ],
+  "good": "Terrace Matterhorn view, food",
+  "watch": "Some poor service; high prices"
  },
  {
   "id": "othmars",
@@ -274,7 +437,25 @@ const LUNCH = [
    "i",
    "2",
    "Ried"
-  ]
+  ],
+  "photos": [
+   {
+    "src": "img/lunch-othmars-1.webp",
+    "alt": "The bear statue at Othmar's Hut in the snow",
+    "credit": "Photo: zermatt.swiss"
+   },
+   {
+    "src": "img/lunch-othmars-2.webp",
+    "alt": "The view from Othmar's Hut",
+    "credit": "Photo: zermatt.swiss"
+   }
+  ],
+  "rate": [
+   4.4,
+   120
+  ],
+  "good": "Food, salmon, views",
+  "watch": "Service sometimes slow"
  },
  {
   "id": "gruensee",
@@ -302,7 +483,24 @@ const LUNCH = [
    "i",
    "26",
    "Grünsee"
-  ]
+  ],
+  "photos": [
+   {
+    "src": "img/lunch-gruensee-1.webp",
+    "alt": "Grünsee Mountain Lodge with a skier passing",
+    "credit": "Photo: zermatt.swiss"
+   },
+   {
+    "src": "img/lunch-gruensee-2.webp",
+    "alt": "Grünsee Mountain Lodge in summer",
+    "credit": "Photo: zermatt.swiss"
+   }
+  ],
+  "rate": [
+   4.6,
+   47
+  ],
+  "good": "Fondue, wine, outdoor seating views"
  },
  {
   "id": "riffelberg",
@@ -330,7 +528,24 @@ const LUNCH = [
    "e",
    "38",
    "Rotenboden"
-  ]
+  ],
+  "photos": [
+   {
+    "src": "img/lunch-riffelberg-1.webp",
+    "alt": "Buffet and Bar Riffelberg in the snow below the Matterhorn",
+    "credit": "Photo: zermatt.swiss"
+   },
+   {
+    "src": "img/lunch-riffelberg-2.webp",
+    "alt": "The dining room at Riffelberg",
+    "credit": "Photo: zermatt.swiss"
+   }
+  ],
+  "rate": [
+   3.4,
+   128
+  ],
+  "good": "Self-service spätzle stand, bar"
  },
  {
   "id": "albosco",
@@ -354,13 +569,31 @@ const LUNCH = [
    "Riffelalp Gamelle soup",
    "Tiramisu"
   ],
-  "hours": "10:00 to 15:30",
+  "hours": "11:30 to 15:30",
   "tip": "Ski-in, ski-out.",
   "run": [
    "i",
    "41",
    "Landtunnel"
-  ]
+  ],
+  "photos": [
+   {
+    "src": "img/lunch-albosco-1.webp",
+    "alt": "The Al Bosco terrace in the snow with the Matterhorn behind",
+    "credit": "Photo: zermatt.swiss"
+   },
+   {
+    "src": "img/lunch-albosco-2.webp",
+    "alt": "The front of Al Bosco in summer",
+    "credit": "Photo: zermatt.swiss"
+   }
+  ],
+  "rate": [
+   4.1,
+   116
+  ],
+  "good": "Pizza, friendly staff, terrace view",
+  "watch": "Some find it overpriced; service slipped"
  },
  {
   "id": "alphitta",
@@ -383,7 +616,26 @@ const LUNCH = [
    "i",
    "41",
    "Landtunnel"
-  ]
+  ],
+  "photos": [
+   {
+    "src": "img/lunch-alphitta-1.webp",
+    "alt": "Alphitta in the snow at sunset",
+    "credit": "Photo: zermatt.swiss"
+   },
+   {
+    "src": "img/lunch-alphitta-2.webp",
+    "alt": "The wood-panelled dining room at Alphitta",
+    "credit": "Photo: zermatt.swiss"
+   },
+   {
+    "src": "img/lunch-alphitta-3.webp",
+    "alt": "Beams and antlers inside Alphitta",
+    "credit": "Photo: zermatt.swiss"
+   }
+  ],
+  "good": "Views, hosts, cosy atmosphere, live music",
+  "watch": "Food good rather than exceptional"
  },
  {
   "id": "zumsee",
@@ -413,7 +665,30 @@ const LUNCH = [
    "f",
    "49",
    "Bielti"
-  ]
+  ],
+  "photos": [
+   {
+    "src": "img/lunch-zumsee-1.webp",
+    "alt": "Zum See deep in snow",
+    "credit": "Photo: zermatt.swiss"
+   },
+   {
+    "src": "img/lunch-zumsee-2.webp",
+    "alt": "The old timber house at Zum See",
+    "credit": "Photo: zermatt.swiss"
+   },
+   {
+    "src": "img/lunch-zumsee-3.webp",
+    "alt": "Cremeschnitte at Zum See",
+    "credit": "Photo: zermatt.swiss"
+   }
+  ],
+  "rate": [
+   4.6,
+   687
+  ],
+  "good": "Food, fish soup, desserts, friendly setting",
+  "watch": "Pricey; sometimes slow service"
  },
  {
   "id": "blatten",
@@ -441,7 +716,24 @@ const LUNCH = [
    "i",
    "50",
    "Blatten"
-  ]
+  ],
+  "photos": [
+   {
+    "src": "img/lunch-blatten-1.webp",
+    "alt": "Blatten and its old timber barns in summer",
+    "credit": "Photo: zermatt.swiss"
+   },
+   {
+    "src": "img/lunch-blatten-2.webp",
+    "alt": "The hamlet of Blatten",
+    "credit": "Photo: zermatt.swiss"
+   }
+  ],
+  "rate": [
+   4.7,
+   494
+  ],
+  "good": "View, rösti, service"
  },
  {
   "id": "alm",
@@ -470,7 +762,22 @@ const LUNCH = [
    "i",
    "43",
    "Skiroute Moos"
-  ]
+  ],
+  "photos": [
+   {
+    "src": "img/lunch-alm-1.webp",
+    "alt": "The timber dining room at Alm",
+    "credit": "Photo: zermatt.swiss"
+   }
+  ],
+  "rate": [
+   5.0,
+   74
+  ],
+  "good": "Fresh trout, family atmosphere",
+  "hours": "10:30 to 17:00, closed Mondays",
+  "shut": 1,
+  "warn": "Its listing contradicts itself: open from December 11, but also closed until December 31. Call first."
  },
  {
   "id": "simi",
@@ -494,7 +801,25 @@ const LUNCH = [
    "Apple strudel"
   ],
   "tip": "One minute from Furi station.",
-  "lift": "Furi to Riffelberg"
+  "lift": "Furi to Riffelberg",
+  "photos": [
+   {
+    "src": "img/lunch-simi-1.webp",
+    "alt": "Simi at Furi in summer",
+    "credit": "Photo: zermatt.swiss"
+   },
+   {
+    "src": "img/lunch-simi-2.webp",
+    "alt": "The flower-lined terrace at Simi",
+    "credit": "Photo: zermatt.swiss"
+   }
+  ],
+  "rate": [
+   4.7,
+   134
+  ],
+  "good": "Hearty food, schnitzel, service, value",
+  "hours": "09:00 to 17:00, hot food 11:30 to 16:00"
  },
  {
   "id": "schwarzsee",
@@ -523,7 +848,25 @@ const LUNCH = [
    "i",
    "61",
    "Skiweg"
-  ]
+  ],
+  "photos": [
+   {
+    "src": "img/lunch-schwarzsee-1.webp",
+    "alt": "The Schwarzsee terrace in winter",
+    "credit": "Photo: zermatt.swiss"
+   },
+   {
+    "src": "img/lunch-schwarzsee-2.webp",
+    "alt": "A window table at Schwarzsee",
+    "credit": "Photo: zermatt.swiss"
+   }
+  ],
+  "rate": [
+   3.6,
+   212
+  ],
+  "good": "Matterhorn view, terrace music",
+  "watch": "Food, prices and service weaker"
  },
  {
   "id": "stafelalp",
@@ -546,13 +889,31 @@ const LUNCH = [
    "Potato and truffle soup"
   ],
   "book": 1,
-  "hours": "09:00 to 16:00",
+  "hours": "09:00 to 17:00, hot food 11:30 to 16:00",
   "tip": "Direct access from the slopes.",
   "run": [
    "i",
    "52",
    "Stafelalp"
-  ]
+  ],
+  "photos": [
+   {
+    "src": "img/lunch-stafelalp-1.webp",
+    "alt": "The front of Stafelalp in summer",
+    "credit": "Photo: zermatt.swiss"
+   },
+   {
+    "src": "img/lunch-stafelalp-2.webp",
+    "alt": "Stafelalp among the larches",
+    "credit": "Photo: zermatt.swiss"
+   }
+  ],
+  "rate": [
+   4.2,
+   172
+  ],
+  "good": "Views, food, friendly service",
+  "watch": "Pricey; a few service complaints"
  },
  {
   "id": "ice",
@@ -582,7 +943,25 @@ const LUNCH = [
    "i",
    "66",
    "Theodulsee"
-  ]
+  ],
+  "photos": [
+   {
+    "src": "img/lunch-ice-1.webp",
+    "alt": "The buffet at ICE",
+    "credit": "Photo: restaurant-zermatt.ch"
+   },
+   {
+    "src": "img/lunch-ice-2.webp",
+    "alt": "The dining room at ICE",
+    "credit": "Photo: zermatt.swiss"
+   }
+  ],
+  "rate": [
+   4.1,
+   197
+  ],
+  "good": "Views, reasonable prices",
+  "watch": "Service; few vegetarian options"
  },
  {
   "id": "glacier",
@@ -607,7 +986,20 @@ const LUNCH = [
    "e",
    "86",
    "Gobba di Rollin"
-  ]
+  ],
+  "photos": [
+   {
+    "src": "img/lunch-glacier-1.webp",
+    "alt": "The food counter at Matterhorn Glacier Paradise",
+    "credit": "Photo: zermatt.swiss"
+   }
+  ],
+  "rate": [
+   3.5,
+   121
+  ],
+  "good": "Views",
+  "watch": "Value and service rated low"
  },
  {
   "id": "etoile",
@@ -636,7 +1028,30 @@ const LUNCH = [
    "e",
    "6",
    "Plan Maison 1"
-  ]
+  ],
+  "photos": [
+   {
+    "src": "img/lunch-etoile-1.webp",
+    "alt": "The dining room at Chalet Etoile",
+    "credit": "Photo: Chalet Etoile"
+   },
+   {
+    "src": "img/lunch-etoile-2.webp",
+    "alt": "A carved stag under the Matterhorn at Chalet Etoile",
+    "credit": "Photo: Chalet Etoile"
+   },
+   {
+    "src": "img/lunch-etoile-3.webp",
+    "alt": "A corner table at Chalet Etoile",
+    "credit": "Photo: Chalet Etoile"
+   }
+  ],
+  "rate": [
+   4.4,
+   1119
+  ],
+  "good": "Food and setting",
+  "watch": "Expensive, often fully booked"
  },
  {
   "id": "bontadini",
@@ -665,7 +1080,20 @@ const LUNCH = [
    "i",
    "6",
    "Fornet 1"
-  ]
+  ],
+  "photos": [
+   {
+    "src": "img/lunch-bontadini-1.webp",
+    "alt": "The Bontadini restaurant in the snow",
+    "credit": "Photo: cervinia.it"
+   }
+  ],
+  "rate": [
+   4.3,
+   276
+  ],
+  "good": "Views, fondue, truffle ravioli",
+  "watch": "pricier, small portions, slow service"
  },
  {
   "id": "cretaz",
@@ -694,7 +1122,25 @@ const LUNCH = [
    "e",
    "2",
    "Cretaz"
-  ]
+  ],
+  "photos": [
+   {
+    "src": "img/lunch-cretaz-1.webp",
+    "alt": "The Baita Cretaz terrace beside the slope",
+    "credit": "Photo: Baita Cretaz"
+   },
+   {
+    "src": "img/lunch-cretaz-2.webp",
+    "alt": "Grilled meat and vegetables at Baita Cretaz",
+    "credit": "Photo: Baita Cretaz"
+   }
+  ],
+  "rate": [
+   4.2,
+   465
+  ],
+  "good": "Food and setting",
+  "watch": "Mixed service and consistency"
  },
  {
   "id": "teodulo",
@@ -722,7 +1168,13 @@ const LUNCH = [
    "i",
    "6",
    "Plateau Rosa - Bontadini"
-  ]
+  ],
+  "rate": [
+   4.1,
+   96
+  ],
+  "good": "Matterhorn view, dining room atmosphere",
+  "watch": "High prices; toilets"
  },
  {
   "id": "guide",
@@ -746,7 +1198,13 @@ const LUNCH = [
    "i",
    "6",
    "Plateau Rosa - Bontadini"
-  ]
+  ],
+  "rate": [
+   4.1,
+   346
+  ],
+  "good": "Simple good food, cheaper than Zermatt side",
+  "watch": "Very busy"
  },
  {
   "id": "ventina",
@@ -762,13 +1220,16 @@ const LUNCH = [
   ],
   "alt": 3060,
   "cuisine": "Self-service",
-  "u": 1,
   "lift": "Gran Sometta",
   "run": [
    "i",
    "38",
    "Gran Sometta 2"
-  ]
+  ],
+  "hours": "11:00 to 16:00",
+  "phone": "+39 338 664 2596",
+  "good": "Staff, goulash, soup, polenta",
+  "watch": "Food, toilets, waits, prices"
  },
  {
   "id": "laghi",
@@ -784,13 +1245,20 @@ const LUNCH = [
   ],
   "alt": 2810,
   "cuisine": "Self-service and snacks",
-  "u": 1,
   "lift": "Cime Bianche Laghi",
   "run": [
    "i",
    "7",
    "Ventina Goillet"
-  ]
+  ],
+  "hours": "11:00 to 15:00",
+  "phone": "+39 348 494 2442",
+  "rate": [
+   3.4,
+   47
+  ],
+  "good": "Friendly staff, venison polenta, views",
+  "watch": "Service and food quality inconsistent"
  },
  {
   "id": "pousset",
@@ -812,7 +1280,13 @@ const LUNCH = [
    "i",
    "7",
    "Ventina Goillet"
-  ]
+  ],
+  "rate": [
+   4.4,
+   150
+  ],
+  "good": "Food, pizza, reasonable prices",
+  "watch": "Some rude staff; pricey wine"
  },
  {
   "id": "baracon",
@@ -827,13 +1301,21 @@ const LUNCH = [
    2056.8
   ],
   "alt": 2400,
-  "u": 1,
   "lift": "Becca d'Aran",
   "run": [
    "i",
    "1",
    "Gran Pista di Valtournenche"
-  ]
+  ],
+  "hours": "12:00 to 15:30",
+  "phone": "+39 324 606 0020",
+  "cuisine": "Aosta Valley cooking",
+  "rate": [
+   4.1,
+   88
+  ],
+  "good": "Food, views, desserts, staff",
+  "watch": "Waits, order mistakes, prices"
  },
  {
   "id": "motta",
@@ -854,7 +1336,9 @@ const LUNCH = [
    "e",
    "7",
    "Rientro 1"
-  ]
+  ],
+  "good": "Cosy, kind staff, pasta",
+  "watch": "Ordering system, waiting times"
  },
  {
   "id": "roisette",
@@ -875,11 +1359,13 @@ const LUNCH = [
    "e",
    "7",
    "Rientro 1"
-  ]
+  ],
+  "good": "Value, lamb steaks, polenta, service",
+  "watch": "Some long waits"
  },
  {
   "id": "bluelounge",
-  "name": "Blue Lounge",
+  "name": "Blauhärd 2581",
   "sec": "S",
   "ll": [
    46.01678,
@@ -891,35 +1377,27 @@ const LUNCH = [
   ],
   "alt": 2570,
   "phone": "+41 27 967 35 24",
-  "site": "https://restaurant-zermatt.ch/en/overview/#blue-lounge",
-  "u": 1,
+  "site": "https://restaurant-zermatt.ch/en/overview/",
   "lift": "Blauherd to Rothorn",
   "run": [
    "i",
    "11",
    "Rotweng"
-  ]
- },
- {
-  "id": "furgg",
-  "name": "Käsestube Furgg",
-  "sec": "F",
-  "ll": [
-   45.98784,
-   7.71254
   ],
-  "xy": [
-   955.4,
-   764.5
+  "hours": "10:00 to 15:45",
+  "cuisine": "Swiss, with a sun terrace",
+  "tip": "Formerly the Blue Lounge. Live music and DJs on some days.",
+  "photos": [
+   {
+    "src": "img/lunch-bluelounge-1.webp",
+    "alt": "The terrace at Blauhärd 2581 facing the Matterhorn",
+    "credit": "Photo: restaurant-zermatt.ch"
+   }
   ],
-  "alt": 2420,
-  "site": "https://restaurant-zermatt.ch/",
-  "u": 1,
-  "lift": "Theodul Express, Furgg to Sandiger Boden",
-  "run": [
-   "i",
-   "61",
-   "Skiweg"
-  ]
+  "rate": [
+   4.3,
+   281
+  ],
+  "good": "Quick friendly staff, views, burgers, pizza"
  }
 ];

@@ -1,8 +1,8 @@
-const C = "zermatt-v3";
+const C = "zermatt-v4";
 self.addEventListener("install", e => e.waitUntil((async () => {
   const c = await caches.open(C);
   await c.addAll(["./", "app.js", "data.js", "map.js", "weather.js", "ski.js", "lunch.js", "jspdf.umd.min.js", "manifest.webmanifest", "icon.svg", "img/village.webp", "img/ski.webp", "img/ski-wide.webp"]);
-  const imgs = [...(await (await c.match("data.js")).text()).matchAll(/img\/[\w-]+\.(?:webp|jpg|png)/g)].map(m => m[0]);
+  const imgs = [...((await (await c.match("data.js")).text()) + (await (await c.match("lunch.js")).text())).matchAll(/img\/[\w-]+\.(?:webp|jpg|png)/g)].map(m => m[0]);
   await Promise.allSettled([...new Set(imgs)].map(i => c.add(i)));
   self.skipWaiting();
 })()));
